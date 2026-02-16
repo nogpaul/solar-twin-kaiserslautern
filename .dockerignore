@@ -1,0 +1,5 @@
+.git
+__pycache__
+*.pyc
+.ipynb_checkpoints
+data/dom1* # Don't copy raw huge files into the image build context!

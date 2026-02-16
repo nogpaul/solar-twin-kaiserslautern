@@ -1,0 +1,27 @@
+# --- Python ---
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.Python
+env/
+venv/
+.venv/
+*.egg-info/
+
+# --- VS Code ---
+.vscode/
+*.code-workspace
+
+# --- Docker ---
+# We generally don't commit the massive container logs if they exist
+docker-compose.override.yml
+
+# --- Project Specific (CRITICAL) ---
+# Ignore the raw data downloads and processed files
+data/*
+# But keep the folder structure intact so the code doesn't crash
+!data/.gitkeep
+
+# Ignore the specific test file if it's still hanging around
+dom1_32_405_5475_1_rp_2022.tif

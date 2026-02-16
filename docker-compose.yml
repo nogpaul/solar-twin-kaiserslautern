@@ -1,0 +1,37 @@
+version: '3.8'
+
+services:
+  # 1. Spatial Database
+  db:
+    image: postgis/postgis:15-3.3
+    container_name: solar_db
+    restart: always
+    environment:
+      POSTGRES_USER: solar_user
+      POSTGRES_PASSWORD: solar_password
+      POSTGRES_DB: solar_city
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+
+  # 2. Application Logic (Dashboard + Pipeline)
+  app:
+    build: 
+      context: .
+      dockerfile: .devcontainer/Dockerfile
+    container_name: solar_app
+    volumes:
+      - .:/workspace
+    working_dir: /workspace
+    ports:
+      - "8501:8501"  # Expose Streamlit to localhost
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql://solar_user:solar_password@db:5432/solar_city
+    # Command to launch Streamlit automatically on start
+    command: streamlit run src/app.py --server.address=0.0.0.0
+
+volumes:
+  postgres_data:
